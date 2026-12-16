@@ -83,9 +83,12 @@ class ContentSdk
      * @return PromiseInterface|Response
      * @throws ConnectionException
      */
-    public function createSubUser($userName): PromiseInterface|Response
+    public function createSubUser($userName, $userType = "student"): PromiseInterface|Response
     {
-        return Http::withToken($this->accessToken)->acceptJson()->post($this->getUrl(path: 'user/subUser'), ['user_name' => $userName]);
+        return Http::withToken($this->accessToken)->acceptJson()->post($this->getUrl(path: 'user/subUser'), [
+            'user_name' => $userName,
+            'user_type' => $userType
+        ]);
     }
 
     /**

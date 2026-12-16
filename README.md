@@ -41,7 +41,7 @@ $user = $client->createUser(name: $name,email: $email,password: $password);
 $subUsers = $client->getSubUsers();
 
 // Create a Sub User
-$subUser = $client->createSubUser(userName: $userName);
+$subUser = $client->createSubUser(userName: $userName, userType: $userType);
 
 // Get Classes
 $classes = $client->getClasses(subUserId: $subUserId|null);
