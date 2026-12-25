@@ -195,7 +195,7 @@ class ContentSdk
 
     public function getQuestions($activity_id, $language_id = null, $per_page = 10): PromiseInterface|Response
     {
-        return Http::withToken($this->accessToken)->acceptJson()->get($this->getUrl(path: "activity/question-bank"), [
+        return Http::withToken($this->accessToken)->acceptJson()->get($this->getUrl(path: "activity/instructor/question-bank"), [
             'activity_id' => $activity_id,
             "language_id" => $language_id,
             "per_page" => $per_page,
