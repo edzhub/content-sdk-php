@@ -317,6 +317,71 @@ class ContentSdk
     }
 
     /**
+     * Launch or resume a challenge session for a student and activity.
+     *
+     * @throws ConnectionException
+     */
+    public function launchChallenge(
+        string $subUserId,
+        string $classId,
+        string $activityId,
+        ?string $languageId = null,
+        ?string $launchId = null,
+        ?int $allowedAttempts = null,
+        bool $isDemo = false
+    ): PromiseInterface|Response {
+        return Http::withToken($this->accessToken)->acceptJson()->post($this->getUrl(path: 'activity/challenge/launch'), array_filter([
+            'sub_user_id' => $subUserId,
+            'classes_id' => $classId,
+            'activity_id' => $activityId,
+            'language_id' => $languageId,
+            'launch_id' => $launchId,
+            'allowed_attempts' => $allowedAttempts,
+            'is_demo' => $isDemo,
+        ], fn ($val) => ! is_null($val)));
+    }
+
+    /**
+     * Submit and evaluate multiple challenge answers within a launch session.
+     *
+     * @throws ConnectionException
+     */
+    public function submitChallengeBulk(string $launchId, string $subUserId, array $submissions): PromiseInterface|Response
+    {
+        return Http::withToken($this->accessToken)->acceptJson()->post($this->getUrl(path: 'activity/challenge/submit-bulk'), [
+            'launch_id' => $launchId,
+            'sub_user_id' => $subUserId,
+            'submissions' => $submissions,
+        ]);
+    }
+
+    /**
+     * Get challenge evaluation report with optional filters.
+     *
+     * @throws ConnectionException
+     */
+    public function getChallengeReport(array $filters = []): PromiseInterface|Response
+    {
+        return Http::withToken($this->accessToken)->acceptJson()->get(
+            $this->getUrl(path: 'activity/challenge/report'),
+            array_filter($filters, fn ($val) => ! is_null($val))
+        );
+    }
+
+    /**
+     * Review a spoken challenge submission.
+     *
+     * @throws ConnectionException
+     */
+    public function reviewSpokenSubmission(string $submissionId, string $decision): PromiseInterface|Response
+    {
+        return Http::withToken($this->accessToken)->acceptJson()->post(
+            $this->getUrl(path: "activity/challenge/submission/{$submissionId}/review"),
+            ['decision' => $decision]
+        );
+    }
+
+    /**
      * Attempt a quiz for a given activity.
      *
      * @param string $subUserId The ID of the sub user attempting the quiz.
