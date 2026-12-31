@@ -203,6 +203,25 @@ class ContentSdk
     }
 
     /**
+     * Get the list of Challenges for a given activity.
+     *
+     * @param string $activity_id The ID of the activity to get the challenges for.
+     * @param string|null $language_id The ID of the language to get the challenges for.
+     * @param string|null $subUserId Optional sub-user context used for content filtering.
+     *
+     * @return PromiseInterface|Response
+     * @throws ConnectionException
+     */
+    public function getChallenges($activity_id, $language_id = null, $subUserId = null): PromiseInterface|Response
+    {
+        return Http::withToken($this->accessToken)->acceptJson()->get($this->getUrl(path: 'activity/challenge'), [
+            'activity_id' => $activity_id,
+            'language_id' => $language_id,
+            'sub_user_id' => $subUserId,
+        ]);
+    }
+
+    /**
      * Get Signed URL for a given activity.
      *
      * @param string $activity_id The ID of the activity to get the signed URL for.
@@ -279,6 +298,22 @@ class ContentSdk
     public function getAutopilotSignedLink(string $autopilotId): PromiseInterface|Response
     {
         return Http::withToken($this->accessToken)->acceptJson()->get($this->getUrl(path: "activity/autopilot/signed-url/{$autopilotId}"));
+    }
+
+    /**
+     * Get Signed URL for a given challenge.
+     *
+     * @param string $challengeId The ID of the challenge to get the signed URL for.
+     * @param string|null $subUserId Optional sub-user context used for content filtering.
+     *
+     * @return PromiseInterface|Response
+     * @throws ConnectionException
+     */
+    public function getChallengeSignedLink(string $challengeId, ?string $subUserId = null): PromiseInterface|Response
+    {
+        return Http::withToken($this->accessToken)->acceptJson()->get($this->getUrl(path: "activity/challenge/signed-url/{$challengeId}"), [
+            'sub_user_id' => $subUserId,
+        ]);
     }
 
     /**

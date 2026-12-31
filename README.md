@@ -61,6 +61,9 @@ $activities = $client->getActivities(topic_id: $topicId);
 // Get Questions.
 $questions = $client->getQuestions(activity_id: $activity_id, language_id: languageId|null, per_page: 10);
 
+// Get Challenges.
+$challenges = $client->getChallenges(activity_id: $activity_id, language_id: $languageId|null, subUserId: $subUserId|null);
+
 // Get Signed URL for an activity
 $signedUrl = $client->getSignedUrl(activity_id: $activityId);
 
@@ -78,6 +81,9 @@ $signedUrl = $client->getObservationSignedLink(observation_id: $observation_id);
 
 // Get Signed URL for autopilot.
 $signedUrl = $client->getAutopilotSignedLink(autopilotId: $autopilotId);
+
+// Get Signed URL for challenge.
+$signedUrl = $client->getChallengeSignedLink(challengeId: $challengeId, subUserId: $subUserId|null);
 
 // Get Quiz Result.
 $result = $client->attemptQuiz(subUserId: $subUserId, classId: $classId, activityId:$activityId, answers: $answers);
